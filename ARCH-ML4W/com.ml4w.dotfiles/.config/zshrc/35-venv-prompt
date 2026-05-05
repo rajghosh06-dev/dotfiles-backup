@@ -1,0 +1,11 @@
+# Enable venv prompt in ML4W Zsh
+export VIRTUAL_ENV_DISABLE_PROMPT=0
+
+venv_prompt() {
+    if [[ -n "$VIRTUAL_ENV" ]]; then
+        echo "%F{green}($(basename $VIRTUAL_ENV))%f "
+    fi
+}
+
+# Insert venv name before your existing prompt
+PROMPT='$(venv_prompt)'$PROMPT
